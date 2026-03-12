@@ -1,0 +1,6 @@
+postfix/sasl_passwd
+postfix/sasl_passwd.db
+postfix/*.db
+dovecot/users
+*.db
+*.log

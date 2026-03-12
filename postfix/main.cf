@@ -1,0 +1,59 @@
+# See /usr/share/postfix/main.cf.dist for a commented, more complete version
+
+smtpd_banner = $myhostname ESMTP $mail_name (Ubuntu)
+biff = no
+append_dot_mydomain = no
+readme_directory = no
+compatibility_level = 3.6
+
+# --- TLS (inbound) ---
+smtpd_tls_cert_file = /etc/letsencrypt/live/mail.ratunda.id/fullchain.pem
+smtpd_tls_key_file = /etc/letsencrypt/live/mail.ratunda.id/privkey.pem
+smtpd_tls_security_level = may
+
+# --- TLS (outbound) ---
+smtp_tls_CApath=/etc/ssl/certs
+smtp_tls_session_cache_database = btree:${data_directory}/smtp_scache
+
+# --- Relay restrictions ---
+smtpd_relay_restrictions = permit_mynetworks permit_sasl_authenticated defer_unauth_destination
+
+# --- Identity ---
+myhostname = mail.ratunda.id
+mydomain = ratunda.id
+myorigin = $mydomain
+mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
+inet_interfaces = all
+inet_protocols = all
+
+# --- Do NOT deliver locally via system accounts ---
+mydestination =
+local_recipient_maps =
+local_transport = error:local mail delivery is disabled
+
+# --- Virtual mailbox (oliver@ratunda.id) ---
+virtual_mailbox_domains = ratunda.id
+virtual_mailbox_base = /var/mail/vhosts
+virtual_mailbox_maps = hash:/etc/postfix/vmailbox
+virtual_minimum_uid = 100
+virtual_uid_maps = static:5000
+virtual_gid_maps = static:5000
+
+# --- Transport map (route hello@ vs oliver@) ---
+transport_maps = hash:/etc/postfix/transport
+
+# --- SASL relay to Hostinger ---
+smtp_sasl_auth_enable = yes
+smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd
+smtp_sasl_security_options = noanonymous
+smtp_tls_security_level = encrypt
+
+# --- Aliases ---
+alias_maps = hash:/etc/aliases
+alias_database = hash:/etc/aliases
+mailbox_size_limit = 0
+recipient_delimiter = +
+virtual_transport = dovecot
+dovecot_destination_recipient_limit = 1
+smtpd_tls_auth_only = yes
+smtpd_use_tls = yes
