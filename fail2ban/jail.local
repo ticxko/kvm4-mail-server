@@ -1,0 +1,24 @@
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+banaction = iptables-multiport
+
+[sshd]
+enabled = true
+
+[postfix]
+enabled  = true
+port     = smtp,465,submission
+logpath  = /var/log/mail.log
+
+[postfix-sasl]
+enabled  = true
+port     = smtp,465,submission
+logpath  = /var/log/mail.log
+
+[dovecot]
+enabled  = true
+port     = pop3,pop3s,imap,imaps,submission,465,sieve
+logpath  = /var/log/mail.log
+maxretry = 3

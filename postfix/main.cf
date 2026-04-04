@@ -22,7 +22,7 @@ smtpd_relay_restrictions = permit_mynetworks permit_sasl_authenticated defer_una
 myhostname = mail.ratunda.id
 mydomain = ratunda.id
 myorigin = $mydomain
-mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
+mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128 172.16.0.0/12
 inet_interfaces = all
 inet_protocols = all
 
@@ -57,3 +57,15 @@ virtual_transport = dovecot
 dovecot_destination_recipient_limit = 1
 smtpd_tls_auth_only = yes
 smtpd_use_tls = yes
+smtp_address_preference = ipv4
+
+# --- DKIM (OpenDKIM milter) ---
+milter_default_action = accept
+milter_protocol = 6
+smtpd_milters = local:opendkim/opendkim.sock
+non_smtpd_milters = $smtpd_milters
+
+# --- SMTPD hardening ---
+smtpd_helo_required = yes
+smtpd_helo_restrictions = permit_mynetworks,reject_invalid_helo_hostname,reject_non_fqdn_helo_hostname
+smtpd_sender_restrictions = permit_mynetworks,reject_non_fqdn_sender,reject_unknown_sender_domain
