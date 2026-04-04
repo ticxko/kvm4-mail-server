@@ -42,7 +42,11 @@ virtual_gid_maps = static:5000
 # --- Transport map (route hello@ vs oliver@) ---
 transport_maps = hash:/etc/postfix/transport
 
-# --- SASL relay to Hostinger ---
+# --- Dovecot SASL (for submission port 587) ---
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+
+# --- Outbound SASL / TLS ---
 smtp_sasl_auth_enable = yes
 smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd
 smtp_sasl_security_options = noanonymous
