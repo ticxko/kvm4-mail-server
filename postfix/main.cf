@@ -32,7 +32,7 @@ local_recipient_maps =
 local_transport = error:local mail delivery is disabled
 
 # --- Virtual mailbox (oliver@ratunda.id) ---
-virtual_mailbox_domains = ratunda.id
+virtual_mailbox_domains = ratunda.id poiesis.id
 virtual_mailbox_base = /var/mail/vhosts
 virtual_mailbox_maps = hash:/etc/postfix/vmailbox
 virtual_minimum_uid = 100
