@@ -1,2 +1,4 @@
 mail._domainkey.ratunda.id    ratunda.id:mail:/etc/opendkim/keys/ratunda.id/mail.private
 mail._domainkey.poiesis.id    poiesis.id:mail:/etc/opendkim/keys/poiesis.id/mail.private
+mail._domainkey.reirtech.id    reirtech.id:mail:/etc/opendkim/keys/reirtech.id/mail.private
+mail._domainkey.mirai.ratunda.id    mirai.ratunda.id:mail:/etc/opendkim/keys/mirai.ratunda.id/mail.private
