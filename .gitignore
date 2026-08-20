@@ -4,3 +4,5 @@ postfix/*.db
 dovecot/users
 *.db
 *.log
+*.env
+.mayang.env
