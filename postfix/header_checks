@@ -1,0 +1,4 @@
+# Add a display name when mail from these addresses has none (bare address or empty "").
+# Senders that already set a name (Oliver App, Orion reports) are left unchanged.
+/^From:[[:space:]]*(""[[:space:]]*)?<?oliver@ratunda\.id>?[[:space:]]*$/ REPLACE From: Oliver Ratunda <oliver@ratunda.id>
+/^From:[[:space:]]*(""[[:space:]]*)?<?oliver@poiesis\.id>?[[:space:]]*$/ REPLACE From: Oliver Poiesis <oliver@poiesis.id>

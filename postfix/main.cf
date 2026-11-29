@@ -74,3 +74,4 @@ smtpd_helo_required = yes
 smtpd_helo_restrictions = permit_mynetworks,reject_invalid_helo_hostname,reject_non_fqdn_helo_hostname
 smtpd_sender_restrictions = permit_mynetworks,reject_non_fqdn_sender,reject_unknown_sender_domain
 relay_domains = ${{$compatibility_level} <level {2} ? {$mydestination} : {}} mirai.ratunda.id
+header_checks = regexp:/etc/postfix/header_checks
