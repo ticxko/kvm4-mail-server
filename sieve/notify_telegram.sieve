@@ -1,8 +1,9 @@
-require ["vnd.dovecot.pipe", "copy", "fileinto"];
+require ["vnd.dovecot.pipe", "copy", "fileinto", "mailbox"];
 
 # File DMARC reports into DMARC folder silently (no Telegram notification)
+# :create makes the folder on first use; without it fileinto fails and the report falls back to INBOX
 if address :contains "from" "dmarc" {
-    fileinto "DMARC";
+    fileinto :create "DMARC";
     stop;
 }
 
