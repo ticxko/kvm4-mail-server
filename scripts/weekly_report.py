@@ -37,7 +37,7 @@ import psycopg
 # ----------------------------------------------------------------------------- config
 HERE = os.path.dirname(os.path.abspath(__file__))
 SENDER = "oliver@ratunda.id"
-SENDER_NAME = "Orion ERP"
+SENDER_NAME = "Oliver Ratunda"
 SENDMAIL = "/usr/sbin/sendmail"
 REPORT_YEAR = 2026
 
